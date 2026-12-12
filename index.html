@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>내 옷장 version 8.0</title>
+<title>내 옷장 version 9.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&family=Gowun+Batang:wght@700&display=swap">
@@ -259,43 +259,113 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 :root[data-th="diary"] .cd,:root[data-th="diary"] .meta{border-top:2px dotted var(--line)}
 :root[data-th="diary"] .nav{border-bottom:2px dotted var(--gold)}
 :root[data-th="diary"] dialog{box-shadow:0 -8px 30px rgba(120,70,30,.2)}
+.ic{width:1.2em;height:1.2em;vertical-align:-.25em;flex:none;display:inline-block}
+.ic.s{width:20px;height:20px;margin:0 5px}
+.ic.tile{width:54%;max-width:86px;height:auto;aspect-ratio:1/1;background:#fffaf0;border-radius:26%;padding:12%;box-sizing:content-box;box-shadow:0 3px 10px rgba(120,80,40,.16);vertical-align:middle}
+.ph .ic.tile,.ot .ic.tile,.bs .ic.tile{position:relative}
+.ot .ic.tile,.bs .ic.tile{width:44%;padding:9%}
+.pic .ic.tile{width:64px;height:64px;padding:8px;margin-bottom:4px;vertical-align:middle}
+#eem{display:block;margin-top:12px}
+#eem .ic.tile{width:76px;height:76px;padding:10px}
+.item .tag{background:#fffaf0;padding:3px;border-radius:10px;line-height:0;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.item .tag .ic{width:22px;height:22px;background:none;padding:0}
+.item .star{background:#fffaf0;padding:3px;border-radius:10px;line-height:0;box-shadow:0 1px 4px rgba(0,0,0,.22)}
+.item .star .ic{width:22px;height:22px;background:none;padding:0}
+.chip .ic{width:1.35em;height:1.35em;vertical-align:-.35em;margin-right:1px}
+.chip.on .ic{background:#fffaf0;border-radius:28%;padding:.1em;box-sizing:content-box}
+.a3{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px}
+.a3 .ic{width:32px;height:32px;background:#fffaf0;border-radius:26%;padding:5px;box-sizing:content-box;box-shadow:0 2px 6px rgba(120,80,40,.14)}
+.btn .ic,.sb .ic,.fab2 .ic,.tmb .ic,.lnk .ic{margin-right:2px}
+.fab2 .ic{width:1.4em;height:1.4em}
+.tmt .ic{width:1.2em;height:1.2em;vertical-align:-.28em}
+.ct .ic{width:1.35em;height:1.35em;vertical-align:-.35em}
+.pkh .ic,.tt .ic{width:1.3em;height:1.3em;vertical-align:-.3em}
+.orn{display:flex;justify-content:center;align-items:center;white-space:nowrap}
+@media (prefers-color-scheme:dark){.ic{background:#fff6e6;border-radius:28%;padding:.1em;box-sizing:content-box}.ic.tile{padding:12%}.item .tag .ic,.item .star .ic{background:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="hg" viewBox="0 0 64 64"><path d="M32 14a5 5 0 1 1 5 5c-3 1-5 2-5 5v3M32 27L6 44a3 3 0 0 0 2 5h48a3 3 0 0 0 2-5z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="hg2" viewBox="0 0 240 82"><path d="M120 40V30C120 24 130 22 130 14A10 10 0 0 0 110 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M120 40L16 70Q10 72 12 77H228Q230 72 224 70Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></symbol>
+<symbol id="i-tee" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8 L7 14 L10 22 L15 20 L15 40 L33 40 L33 20 L38 22 L41 14 L32 8 Q24 15 16 8 Z" fill="#eba88a"/><path d="M19 26 H25 V32 H19 Z" fill="none"/></g></symbol>
+<symbol id="i-shirt" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 8 L8 14 L11 22 L15 20 L15 41 L33 41 L33 20 L37 22 L40 14 L31 8 L24 14 Z" fill="#d5e6f1"/><path d="M17 8 L24 14 L19 19 L13 12 Z" fill="#ffffff"/><path d="M31 8 L24 14 L29 19 L35 12 Z" fill="#ffffff"/><path d="M24 19 V41" fill="none"/><circle cx="24" cy="26" r="1.2" fill="#4b332a"/><circle cx="24" cy="33" r="1.2" fill="#4b332a"/></g></symbol>
+<symbol id="i-knit" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 8 L7 18 L10 36 L16 35 L16 41 L32 41 L32 35 L38 36 L41 18 L31 8 Q24 14 17 8 Z" fill="#f2bd4a"/><path d="M16 35 H32" fill="none"/><path d="M13 25 H35" fill="none"/><path d="M12 30 H36" fill="none"/></g></symbol>
+<symbol id="i-hoodie" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 9 L7 19 L10 37 L16 36 L16 41 L32 41 L32 36 L38 37 L41 19 L31 9 Z" fill="#9bcf8c"/><path d="M17 9 Q24 0 31 9 Q31 17 24 19 Q17 17 17 9 Z" fill="#7fb877"/><path d="M18 30 H30 L28 37 H20 Z" fill="#84be7b"/><path d="M22 19 V25" fill="none"/><path d="M26 19 V25" fill="none"/></g></symbol>
+<symbol id="i-vest" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M15 8 L15 41 L33 41 L33 8 L29 8 L24 19 L19 8 Z" fill="#d3ad82"/><path d="M24 19 V41" fill="none"/><circle cx="24" cy="26" r="1.3" fill="#4b332a"/><circle cx="24" cy="32" r="1.3" fill="#4b332a"/><circle cx="24" cy="38" r="1.3" fill="#4b332a"/></g></symbol>
+<symbol id="i-pants" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6 H34 L37 42 H26 L24 21 L22 42 H11 Z" fill="#7fa6c9"/><path d="M14 12 H34" fill="none"/><path d="M24 12 V21" fill="none"/><path d="M16 14 Q19 19 22 17" fill="none"/></g></symbol>
+<symbol id="i-shorts" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M13 9 H35 L39 33 H26 L24 22 L22 33 H9 Z" fill="#e2c28a"/><path d="M13 15 H35" fill="none"/><path d="M24 15 V22" fill="none"/></g></symbol>
+<symbol id="i-coat" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 6 L10 9 L5 36 L11 38 L13 24 L13 43 L35 43 L35 24 L37 38 L43 36 L38 9 L31 6 L24 18 Z" fill="#d6a06c"/><path d="M17 6 L24 24 L31 6" fill="none"/><circle cx="24" cy="30" r="1.4" fill="#4b332a"/><circle cx="24" cy="36" r="1.4" fill="#4b332a"/><path d="M13 38 H17" fill="none"/><path d="M31 38 H35" fill="none"/></g></symbol>
+<symbol id="i-jacket" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 7 L9 10 L5 30 L11 31 L13 20 L13 36 L35 36 L35 20 L37 31 L43 30 L39 10 L31 7 L24 19 Z" fill="#4f6a8f"/><path d="M17 7 L24 19 L20 25 L13 14 Z" fill="#6a84ab"/><path d="M31 7 L24 19 L28 25 L35 14 Z" fill="#6a84ab"/><circle cx="24" cy="30" r="1.4" fill="#fdf3e0"/></g></symbol>
+<symbol id="i-puffer" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 8 L7 11 L4 34 L10 35 L11 22 L11 37 L37 37 L37 22 L38 35 L44 34 L41 11 L32 8 Z" fill="#c8683e"/><path d="M11 20 H37" fill="none"/><path d="M11 29 H37" fill="none"/><path d="M24 10 V37" fill="none"/><path d="M17 8 Q24 13 31 8 L29 5 Q24 9 19 5 Z" fill="#eba88a"/></g></symbol>
+<symbol id="i-sneaker" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 31 Q5 23 13 23 L19 25 L24 19 L30 25 Q43 26 43 34 V37 H5 Z" fill="#ffffff"/><path d="M4 34 H44 V38 Q44 40 42 40 H6 Q4 40 4 38 Z" fill="#cfc8bb"/><path d="M12 31 H30" fill="none"/><path d="M20 25 L24 28" fill="none"/><path d="M25 21 L28 25" fill="none"/></g></symbol>
+<symbol id="i-dress" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M5 36 V27 Q14 28 18 23 H23 Q29 31 42 32 Q44 35 42 37 H5 Z" fill="#9a5b3a"/><path d="M5 36 H42 V38 H5 Z" fill="#6b3f27"/><path d="M30 38 H37 V42 H30 Z" fill="#6b3f27"/></g></symbol>
+<symbol id="i-boot" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6 H27 V22 L41 28 V37 H12 Z" fill="#9a5b3a"/><path d="M14 6 H27 V12 H14 Z" fill="#b57852"/><path d="M12 37 H41 V41 H12 Z" fill="#6b3f27"/></g></symbol>
+<symbol id="i-sandal" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 43 Q10 41 11 33 Q12 24 14 16 Q17 5 25 5 Q34 6 34 17 Q34 25 32 31 Q31 39 27 42 Q22 45 17 43 Z" fill="#e3c9a0"/><path d="M12 20 Q22 14 34 20 L33 27 Q22 21 12 27 Z" fill="#c8683e"/></g></symbol>
+<symbol id="i-backpack" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 24 H13 V36 H9 Z" fill="#c8683e"/><path d="M35 24 H39 V36 H35 Z" fill="#c8683e"/><path d="M13 15 Q13 7 24 7 Q35 7 35 15 V40 Q35 43 32 43 H16 Q13 43 13 40 Z" fill="#e69a72"/><path d="M17 28 H31 V39 H17 Z" fill="#f2bd4a"/><path d="M19 8 Q24 1 29 8" fill="none"/><path d="M17 20 H31" fill="none"/></g></symbol>
+<symbol id="i-bag" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 19 H39 L37 42 H11 Z" fill="#8fc4bd"/><path d="M16 19 Q16 7 24 7 Q32 7 32 19" fill="none"/><circle cx="24" cy="27" r="2.6" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-briefcase" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 16 H42 V39 H6 Z" fill="#9a5b3a"/><path d="M17 16 V11 H31 V16" fill="none"/><path d="M6 27 H42" fill="none"/><path d="M21 24 H27 V30 H21 Z" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-watch" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 3 H31 V13 H17 Z" fill="#c8683e"/><path d="M17 35 H31 V45 H17 Z" fill="#c8683e"/><circle cx="24" cy="24" r="12" fill="#fdf3e0"/><path d="M24 24 V16" fill="none"/><path d="M24 24 L30 27" fill="none"/><path d="M36 22 H39.5 V26 H36 Z" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-ring" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="29" r="13" fill="#f2bd4a"/><circle cx="24" cy="29" r="7.5" fill="#fdf3e0"/><path d="M24 5 L30 11 L24 18 L18 11 Z" fill="#a9d4e8"/><path d="M18 11 H30" fill="none"/></g></symbol>
+<symbol id="i-cap" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 31 Q8 13 25 13 Q40 13 40 31 Z" fill="#c8683e"/><path d="M8 31 H45 Q45 36 38 36 H10 Q8 36 8 31 Z" fill="#a64a2b"/><circle cx="25" cy="13" r="2.3" fill="#a64a2b"/><path d="M25 15 V31" fill="none"/></g></symbol>
+<symbol id="i-glasses" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="27" r="8" fill="#cfe8ee"/><circle cx="34" cy="27" r="8" fill="#cfe8ee"/><path d="M22 26 Q24 23 26 26" fill="none"/><path d="M6 25 L3 20" fill="none"/><path d="M42 25 L45 20" fill="none"/></g></symbol>
+<symbol id="i-belt" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19 H45 V31 H3 Z" fill="#9a5b3a"/><path d="M17 14 H31 V36 H17 Z" fill="#f2bd4a"/><rect x="21" y="19" width="6" height="12" rx="1.5" fill="#fdf3e0"/><circle cx="37" cy="25" r="1.4" fill="#4b332a"/><circle cx="41" cy="25" r="1.4" fill="#4b332a"/></g></symbol>
+<symbol id="i-tie" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M19 5 H29 L27 13 H21 Z" fill="#c8683e"/><path d="M21 13 L16 40 L24 46 L32 40 L27 13 Z" fill="#c8683e"/><path d="M20 22 L28 18" fill="none"/><path d="M18 31 L30 27" fill="none"/></g></symbol>
+<symbol id="i-scarf" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 12 Q24 5 42 12 V22 Q24 15 6 22 Z" fill="#c8683e"/><path d="M13 20 L11 41 H24 L25 21 Z" fill="#e0805a"/><path d="M11.6 29 H24.4" fill="none"/><path d="M13 41 V45" fill="none"/><path d="M17 41 V45" fill="none"/><path d="M21 41 V45" fill="none"/><path d="M14 9 V19" fill="none"/><path d="M24 7.5 V17.5" fill="none"/><path d="M34 9 V19" fill="none"/></g></symbol>
+<symbol id="i-glove" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M13 44 V27 Q13 11 26 11 Q38 11 38 27 V44 Z" fill="#8fc4bd"/><path d="M13 29 L6 23 Q4 19 8 17 Q12 16 15 20 Z" fill="#8fc4bd"/><path d="M13 36 H38 V44 H13 Z" fill="#fdf3e0"/></g></symbol>
+<symbol id="i-socks" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M16 5 H31 V26 L41 32 Q44 38 37 41 L22 37 Q16 35 16 29 Z" fill="#f1b3a4"/><path d="M16 5 H31 V12 H16 Z" fill="#fdf3e0"/><path d="M16 19 H31" fill="none"/></g></symbol>
+<symbol id="i-wallet" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 13 H40 Q43 13 43 16 V38 Q43 41 40 41 H9 Q6 41 6 38 Z" fill="#9a5b3a"/><path d="M6 19 H43" fill="none"/><path d="M30 24 H43 V34 H30 Q26 34 26 29 Q26 24 30 24 Z" fill="#f2bd4a"/><circle cx="32" cy="29" r="1.8" fill="#4b332a"/></g></symbol>
+<symbol id="i-ball" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="17" fill="#ee8a3b"/><path d="M7 24 H41" fill="none"/><path d="M24 7 V41" fill="none"/><path d="M12 11 Q22 24 12 37" fill="none"/><path d="M36 11 Q26 24 36 37" fill="none"/></g></symbol>
+<symbol id="i-calendar" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="11" width="32" height="29" rx="5" fill="#ffffff"/><path d="M8 16 Q8 11 13 11 H35 Q40 11 40 16 V21 H8 Z" fill="#c8683e"/><path d="M16 7 V14" fill="none"/><path d="M32 7 V14" fill="none"/><rect x="13" y="26" width="6" height="5" rx="2" fill="#eba88a"/><rect x="21" y="26" width="6" height="5" rx="2" fill="#9bcf8c"/><rect x="29" y="26" width="6" height="5" rx="2" fill="#f2bd4a"/><rect x="13" y="33" width="6" height="4" rx="2" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-notebook" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="11" y="5" width="27" height="38" rx="3" fill="#c8683e"/><path d="M17 5 V43" fill="none"/><rect x="21" y="13" width="13" height="9" rx="2" fill="#fdf3e0"/><path d="M21 29 H34" fill="none"/><path d="M21 34 H31" fill="none"/></g></symbol>
+<symbol id="i-hanger" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 18 V14 Q24 11 27 9.5 Q31 7.5 29.5 4.5 Q27 1.5 24 4" fill="none"/><path d="M24 18 L6 32 Q4 34 7 35 H41 Q44 34 42 32 Z" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-camera" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 15 H15 L18 10 H30 L33 15 H42 V38 H6 Z" fill="#9db7c9"/><circle cx="24" cy="27" r="9" fill="#fdf3e0"/><circle cx="24" cy="27" r="5" fill="#4f6a8f"/><rect x="35" y="18" width="4" height="3" rx="1" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-sun" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="18" r="7" fill="#f2bd4a"/><path d="M18 5 V8" fill="none"/><path d="M18 28 V31" fill="none"/><path d="M5 18 H8" fill="none"/><path d="M28 18 H31" fill="none"/><path d="M9 9 L11 11" fill="none"/><path d="M27 9 L25 11" fill="none"/><path d="M17 41 Q9 41 9 35 Q9 29 16 29 Q18 23 25 23 Q33 23 34 30 Q41 30 41 36 Q41 41 35 41 Z" fill="#ffffff"/></g></symbol>
+<symbol id="i-star" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M24.0 8.0 L28.6 18.7 L40.2 19.7 L31.4 27.4 L34.0 38.8 L24.0 32.8 L14.0 38.8 L16.6 27.4 L7.8 19.7 L19.4 18.7 Z" fill="#f2bd4a"/><circle cx="21" cy="26" r="1.3" fill="#4b332a"/><circle cx="27" cy="26" r="1.3" fill="#4b332a"/><path d="M21 30 Q24 33 27 30" fill="none"/></g></symbol>
+<symbol id="i-heart" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 41 L8 25 Q2 17 9 11 Q16 6 24 15 Q32 6 39 11 Q46 17 40 25 Z" fill="#e0574f"/></g></symbol>
+<symbol id="i-basket" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M7 21 H41 L37 41 H11 Z" fill="#e3c196"/><path d="M13 21 Q24 3 35 21" fill="none"/><path d="M9 28 H39" fill="none"/><path d="M10 34 H38" fill="none"/><path d="M20 21 V41" fill="none"/><path d="M28 21 V41" fill="none"/></g></symbol>
+<symbol id="i-bookmark" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 5 H34 V43 L24 35 L14 43 Z" fill="#c8683e"/></g></symbol>
+<symbol id="i-flower" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24.0" cy="14.0" r="6.5" fill="#f1b3a4"/><circle cx="33.5" cy="20.9" r="6.5" fill="#f1b3a4"/><circle cx="29.9" cy="32.1" r="6.5" fill="#f1b3a4"/><circle cx="18.1" cy="32.1" r="6.5" fill="#f1b3a4"/><circle cx="14.5" cy="20.9" r="6.5" fill="#f1b3a4"/><circle cx="24" cy="24" r="5.5" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-pencil" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 40 L12 29 L33 8 L40 15 L19 36 Z" fill="#f2bd4a"/><path d="M8 40 L12 29 L19 36 Z" fill="#eba88a"/><path d="M33 8 L37 4 L44 11 L40 15 Z" fill="#e0805a"/></g></symbol>
+<symbol id="i-trash" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15 H36 L34 42 H14 Z" fill="#cfc8bb"/><path d="M9 15 H39" fill="none"/><path d="M20 15 V10 H28 V15" fill="none"/><path d="M20 22 V36" fill="none"/><path d="M28 22 V36" fill="none"/></g></symbol>
+<symbol id="i-sparkle" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 8 L26 21 L39 25 L26 29 L22 42 L18 29 L5 25 L18 21 Z" fill="#f2bd4a"/><path d="M38 5 L39.8 9.2 L44 11 L39.8 12.8 L38 17 L36.2 12.8 L32 11 L36.2 9.2 Z" fill="#f2bd4a"/></g></symbol>
+<symbol id="i-gallery" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="9" width="36" height="30" rx="4" fill="#fdf3e0"/><circle cx="34" cy="18" r="4" fill="#f2bd4a"/><path d="M8 37 L19 22 L27 31 L32 26 L40 37 Z" fill="#9bcf8c"/></g></symbol>
+<symbol id="i-scissors" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="14" cy="36" r="6" fill="none"/><circle cx="34" cy="36" r="6" fill="none"/><path d="M18 31 L38 7" fill="none"/><path d="M30 31 L10 7" fill="none"/></g></symbol>
+<symbol id="i-palette" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6 Q7 6 7 24 Q7 41 24 42 Q29 42 29 38 Q29 34 33 34 H36 Q42 34 42 27 Q42 6 24 6 Z" fill="#fdf3e0"/><circle cx="15" cy="19" r="3" fill="#c8683e"/><circle cx="23" cy="13" r="3" fill="#f2bd4a"/><circle cx="32" cy="17" r="3" fill="#9bcf8c"/><circle cx="14" cy="29" r="3" fill="#7fa6c9"/></g></symbol>
+<symbol id="i-magnifier" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="20" cy="20" r="12" fill="#cfe8ee"/><path d="M29 29 L41 41" fill="none" stroke-width="4.6"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="18" fill="#9bcf8c"/><path d="M15 25 L22 32 L34 17" fill="none" stroke-width="3.6"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 48 48"><g stroke="#4b332a" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 44 Q10 28 10 19 Q10 6 24 6 Q38 6 38 19 Q38 28 24 44 Z" fill="#c8683e"/><circle cx="24" cy="19" r="5" fill="#ffffff"/></g></symbol>
 </defs></svg>
 <header>
   <button class="lo" id="lo">로그아웃</button>
   <div class="hang"><svg viewBox="0 0 240 82" aria-hidden="true"><path d="M120 40V30C120 24 130 22 130 14A10 10 0 0 0 110 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 40L16 70Q10 72 12 77H228Q230 72 224 70Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
   <h1>내 옷장</h1></div>
   <div class="orn" id="orn"></div>
-  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 8.0</span></div>
+  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.1</span></div>
 </header>
 <section class="tm" id="tm" hidden>
-  <div class="tmh"><div class="tmt" id="tmt">🥂 내일의 코디</div><div class="tmw" id="tmw"></div></div>
+  <div class="tmh"><div class="tmt" id="tmt">내일의 코디</div><div class="tmw" id="tmw"></div></div>
   <div class="tmr" id="tmr"></div>
   <button class="tmb" id="tmb">다시 추천</button>
 </section>
-<div class="acts3" id="acts3" hidden><button class="a3" id="b-new">✨ 코디 만들기</button><button class="a3" id="b-my">📒 내 코디</button><button class="a3" id="b-cal">📅 입은 날</button></div>
+<div class="acts3" id="acts3" hidden><button class="a3" id="b-new" data-i="hanger">코디 만들기</button><button class="a3" id="b-my" data-i="notebook">내 코디</button><button class="a3" id="b-cal" data-i="calendar">입은 날</button></div>
 <input class="search" id="q" placeholder="이름, 브랜드, 색상 검색" type="search">
 <div class="chips" id="chips"></div>
 <div class="chips s" id="subchips" hidden></div>
 <div class="grid" id="grid"></div>
 <div class="empty" id="empty" hidden>
   <svg viewBox="0 0 300 46" aria-hidden="true"><path d="M6 10H294" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/><use href="#hg2" x="16" y="5" width="84" height="29"/><use href="#hg2" x="108" y="5" width="84" height="29"/><use href="#hg2" x="200" y="5" width="84" height="29"/></svg><br>
-  옷장이 비어 있어요.<br>아래 버튼으로 첫 옷을 등록해 보세요. <span id="eem">👔</span>
+  옷장이 비어 있어요.<br>아래 버튼으로 첫 옷을 등록해 보세요. <span id="eem"></span>
 </div>
-<div class="fabs"><button class="fab2" id="addm">📸 여러 장</button><button class="fab" id="add">+ 등록</button></div>
+<div class="fabs"><button class="fab2" id="addm" data-i="camera">여러 장</button><button class="fab" id="add">+ 등록</button></div>
 
 <dialog id="dlg">
   <div class="nav"><button class="tb" id="cancel">취소</button><div class="tt" id="ttl">새 옷</div><button class="tb b" id="save">저장</button></div>
   <div class="sheet">
-    <div class="pic" id="pic">🖼️ 갤러리에서 사진 선택</div>
+    <div class="pic" id="pic">갤러리에서 사진 선택</div>
     <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
-    <div class="fr"><span>✂️ 배경 자동 삭제</span><label class="sw"><input type="checkbox" id="bgauto"><i></i></label></div>
-    <button class="btn" id="bgedit" disabled>🎨 배경 편집 (지우개·복원)</button>
+    <div class="fr"><span data-i="scissors">배경 자동 삭제</span><label class="sw"><input type="checkbox" id="bgauto"><i></i></label></div>
+    <button class="btn" id="bgedit" data-i="palette" disabled>배경 편집 (지우개·복원)</button>
     <div><label>이름</label><input class="f" id="name" placeholder="예: 네이비 울 블레이저"></div>
     <div class="row">
       <div><label>종류</label><div class="sel"><select class="f" id="cat" tabindex="-1"></select></div></div>
@@ -311,8 +381,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     </div>
     <div><label>브랜드</label><input class="f" id="brand"></div>
     <div><label>메모</label><textarea class="f" id="memo" rows="2"></textarea></div>
-    <div class="fr"><span>★ 즐겨찾기</span><label class="sw"><input type="checkbox" id="favsw"><i></i></label></div>
-    <div class="btns" id="acts"><button class="btn" id="match">🔎 어울리는 코디</button><button class="btn" id="wear">👕 오늘 입었어요</button><button class="btn d" id="del">삭제</button></div>
+    <div class="fr"><span data-i="star">즐겨찾기</span><label class="sw"><input type="checkbox" id="favsw"><i></i></label></div>
+    <div class="btns" id="acts"><button class="btn" id="match" data-i="magnifier">어울리는 코디</button><button class="btn" id="wear" data-i="tee">오늘 입었어요</button><button class="btn d" id="del">삭제</button></div>
     <div class="info" id="info"></div>
   </div>
 </dialog>
@@ -321,10 +391,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <dialog id="bd"><div class="nav"><button class="tb" id="bd-x">닫기</button><div class="tt" id="bd-t">코디 만들기</div><button class="tb b" id="bd-s">저장</button></div><div class="sheet">
   <div class="info" id="bd-w"></div>
   <div class="bgrid" id="bd-g"></div>
-  <button class="btn" id="bd-auto">✨ 날씨 맞춰 자동 채우기</button>
+  <button class="btn" id="bd-auto" data-i="sparkle">날씨 맞춰 자동 채우기</button>
   <div><label>코디 이름</label><input class="f" id="bd-n" placeholder="예: 월요일 출근룩"></div>
   <div><label>컨셉</label><div class="sel"><select class="f" id="bd-c" tabindex="-1"></select></div></div>
-  <div class="fr"><span>📅 입은 날로 기록</span><label class="sw"><input type="checkbox" id="bd-l"><i></i></label></div>
+  <div class="fr"><span data-i="calendar">입은 날로 기록</span><label class="sw"><input type="checkbox" id="bd-l"><i></i></label></div>
   <div id="bd-d" hidden><label>날짜</label><input class="f" id="bd-dt" type="date"></div>
   <button class="btn d" id="bd-del" hidden>이 코디 삭제</button>
   <div class="info" id="bd-i"></div>
@@ -338,17 +408,17 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <canvas id="be-c"></canvas>
   <div class="info" id="be-h"></div>
   <div class="bm" id="be-m"></div>
-  <div class="bm"><button class="sb" id="be-auto">✨ 자동으로 다시</button><button class="sb" id="be-undo">↩️ 되돌리기</button><button class="sb" id="be-reset">전체 복원</button></div>
+  <div class="bm"><button class="sb" id="be-auto" data-i="sparkle">자동으로 다시</button><button class="sb" id="be-undo">되돌리기</button><button class="sb" id="be-reset">전체 복원</button></div>
   <div><label>허용치 (클수록 배경을 많이 지워요)</label><input type="range" id="be-tol" min="2" max="45" value="16"></div>
   <div><label>브러시 크기</label><input type="range" id="be-sz" min="6" max="60" value="22"></div>
   <div><label>배경색</label><div class="swr" id="be-sw"></div></div>
   <div class="info" id="be-i"></div>
 </div></dialog>
 <dialog id="mb"><div class="nav"><button class="tb" id="mb-x">닫기</button><div class="tt">여러 장 등록</div><button class="tb b" id="mb-ok">등록</button></div><div class="sheet">
-  <div class="btns"><button class="btn" id="mb-cam">📷 촬영해서 담기</button><button class="btn" id="mb-gal">🖼️ 갤러리 여러 장</button></div>
+  <div class="btns"><button class="btn" id="mb-cam" data-i="camera">촬영해서 담기</button><button class="btn" id="mb-gal" data-i="gallery">갤러리 여러 장</button></div>
   <input type="file" id="mb-fc" accept="image/*" capture="environment" hidden>
   <input type="file" id="mb-fg" accept="image/jpeg,image/png,image/webp" multiple hidden>
-  <div class="fr"><span>✂️ 배경 자동 삭제</span><label class="sw"><input type="checkbox" id="mb-auto"><i></i></label></div>
+  <div class="fr"><span data-i="scissors">배경 자동 삭제</span><label class="sw"><input type="checkbox" id="mb-auto"><i></i></label></div>
   <div class="info" id="mb-i"></div>
   <div class="mbl" id="mb-l"></div>
 </div></dialog>
@@ -369,16 +439,38 @@ var firebaseConfig={
 };
 
 var CATS=[
- {n:"상의",e:"👔",s:["티셔츠","반팔티","긴팔티","셔츠","카라티","니트","스웨터","후드","맨투맨","조끼","기타"]},
- {n:"하의",e:"👖",s:["청바지","슬랙스","정장바지","면바지","카고팬츠","조거팬츠","반바지","기타"]},
- {n:"아우터",e:"🧥",s:["코트","트렌치코트","재킷","블레이저","양복","패딩","점퍼","바람막이","야상","가디건","플리스","기타"]},
- {n:"운동복",e:"🏃",s:["러닝","테니스","헬스·요가","등산","골프","수영","구기·팀웨어","기타"]},
- {n:"신발",e:"👟",s:["스니커즈","운동화","구두","로퍼","부츠","샌들","슬리퍼","기타"]},
- {n:"가방",e:"👜",s:["백팩","크로스백","숄더백","토트백","서류가방","클러치","파우치","에코백","기타"]},
- {n:"액세서리",e:"⌚",s:["시계","반지","볼캡","비니","버킷햇","안경","선글라스","벨트","넥타이","스카프","머플러","장갑","양말","지갑","기타"]}
+ {n:"상의",e:"",s:["티셔츠","반팔티","긴팔티","셔츠","카라티","니트","스웨터","후드","맨투맨","조끼","기타"]},
+ {n:"하의",e:"",s:["청바지","슬랙스","정장바지","면바지","카고팬츠","조거팬츠","반바지","기타"]},
+ {n:"아우터",e:"",s:["코트","트렌치코트","재킷","블레이저","양복","패딩","점퍼","바람막이","야상","가디건","플리스","기타"]},
+ {n:"운동복",e:"",s:["러닝","테니스","헬스·요가","등산","골프","수영","구기·팀웨어","기타"]},
+ {n:"신발",e:"",s:["스니커즈","운동화","구두","로퍼","부츠","샌들","슬리퍼","기타"]},
+ {n:"가방",e:"",s:["백팩","크로스백","숄더백","토트백","서류가방","클러치","파우치","에코백","기타"]},
+ {n:"액세서리",e:"",s:["시계","반지","볼캡","비니","버킷햇","안경","선글라스","벨트","넥타이","스카프","머플러","장갑","양말","지갑","기타"]}
 ];
 var SUBMAP={"니트·스웨터":"니트","맨투맨·후드":"맨투맨","셔츠·블라우스":"셔츠","재킷·블레이저":"재킷","토트·숄더":"토트백","클러치·파우치":"클러치","샌들·슬리퍼":"샌들","안경·선글라스":"안경","스카프·머플러":"스카프","모자":"볼캡"};
-var SUBE={"시계":"⌚","반지":"💍","볼캡":"🧢","비니":"🧶","버킷햇":"👒","안경":"👓","선글라스":"🕶️","벨트":"🪢","넥타이":"👔","스카프":"🧣","머플러":"🧣","장갑":"🧤","양말":"🧦","지갑":"💳","러닝":"🏃","테니스":"🎾","헬스·요가":"🧘","등산":"🥾","골프":"⛳","수영":"🏊","구기·팀웨어":"⚽","티셔츠":"👕","반팔티":"👕","긴팔티":"👕","셔츠":"👔","카라티":"👕","니트":"🧶","스웨터":"🧶","후드":"🧥","맨투맨":"👕","조끼":"🦺","청바지":"👖","슬랙스":"👖","정장바지":"👖","면바지":"👖","카고팬츠":"👖","조거팬츠":"👖","반바지":"🩳","코트":"🧥","트렌치코트":"🧥","재킷":"🧥","블레이저":"🧥","양복":"🤵","패딩":"🧥","점퍼":"🧥","바람막이":"🧥","야상":"🧥","가디건":"🧶","플리스":"🧥","스니커즈":"👟","운동화":"👟","구두":"👞","로퍼":"👞","부츠":"🥾","샌들":"🩴","슬리퍼":"🩴","백팩":"🎒","크로스백":"👜","숄더백":"👜","토트백":"👜","서류가방":"💼","클러치":"👝","파우치":"👝","에코백":"👜"};
+var SUBE={};
+var CATI={"상의":"tee","하의":"pants","아우터":"coat","운동복":"ball","신발":"sneaker","가방":"backpack","액세서리":"watch"};
+var SUBI={"티셔츠":"tee","반팔티":"tee","긴팔티":"tee","셔츠":"shirt","카라티":"shirt","니트":"knit","스웨터":"knit","후드":"hoodie","맨투맨":"knit","조끼":"vest",
+"청바지":"pants","슬랙스":"pants","정장바지":"pants","면바지":"pants","카고팬츠":"pants","조거팬츠":"pants","반바지":"shorts",
+"코트":"coat","트렌치코트":"coat","재킷":"jacket","블레이저":"jacket","양복":"jacket","패딩":"puffer","점퍼":"puffer","바람막이":"jacket","야상":"jacket","가디건":"knit","플리스":"hoodie",
+"러닝":"sneaker","테니스":"ball","헬스·요가":"heart","등산":"boot","골프":"ball","수영":"sun","구기·팀웨어":"ball",
+"스니커즈":"sneaker","운동화":"sneaker","구두":"dress","로퍼":"dress","부츠":"boot","샌들":"sandal","슬리퍼":"sandal",
+"백팩":"backpack","크로스백":"bag","숄더백":"bag","토트백":"bag","서류가방":"briefcase","클러치":"bag","파우치":"bag","에코백":"bag",
+"시계":"watch","반지":"ring","볼캡":"cap","비니":"cap","버킷햇":"cap","안경":"glasses","선글라스":"glasses","벨트":"belt","넥타이":"tie","스카프":"scarf","머플러":"scarf","장갑":"glove","양말":"socks","지갑":"wallet"};
+var SVGNS="http://www.w3.org/2000/svg";
+function icoEl(n,c){
+  var sv=document.createElementNS(SVGNS,"svg");
+  sv.setAttribute("class","ic"+(c?" "+c:""));sv.setAttribute("viewBox","0 0 48 48");sv.setAttribute("aria-hidden","true");
+  var u=document.createElementNS(SVGNS,"use");u.setAttribute("href","#i-"+n);sv.appendChild(u);return sv;
+}
+function iname(it){return SUBI[it.sub]||CATI[it.category]||"tee"}
+function hi(tag,cls,n,txt){
+  var e=document.createElement(tag);if(cls)e.className=cls;
+  e.appendChild(icoEl(n));e.appendChild(document.createTextNode(" "+txt));return e;
+}
+function setIconText(el,n,txt){el.textContent="";el.appendChild(icoEl(n));el.appendChild(document.createTextNode(" "+txt))}
+function fillOrn(el){el.textContent="";["flower","star","hanger","star","flower"].forEach(function(n){el.appendChild(icoEl(n,"s"))})}
+document.querySelectorAll("[data-i]").forEach(function(el){el.insertBefore(document.createTextNode(" "),el.firstChild);el.insertBefore(icoEl(el.getAttribute("data-i")),el.firstChild)});
 var SEASONS=["사계절","봄·가을","여름","겨울"];
 var $=function(i){return document.getElementById(i)};
 var db=null,assets=null,col=null,items=[],outfits=[],logs=[],filter="전체",subf="",cur=null,imgData=null;
@@ -396,7 +488,7 @@ function syncSub(val){
 $("cat").onchange=function(){syncSub()};
 function openPick(sel){
   var w=sel.parentNode,lab=w.previousElementSibling;
-  $("pkt").textContent=kit().pk+" "+(lab?lab.textContent:"선택")+" "+kit().pk;
+  setIconText($("pkt"),"flower",lab?lab.textContent:"선택");
   var L=$("pkl");L.textContent="";
   Array.prototype.forEach.call(sel.options,function(o){
     var b=document.createElement("button");b.className="pko"+(o.value===sel.value?" on":"");
@@ -410,19 +502,21 @@ function openPick(sel){
 document.querySelectorAll(".sel").forEach(function(w){w.onclick=function(){openPick(w.querySelector("select"))}});
 $("pk").addEventListener("click",function(e){if(e.target===$("pk"))$("pk").close()});
 
-function mkChip(label,on,fn,host){
-  var b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=label;b.onclick=fn;host.appendChild(b);
+function mkChip(label,on,fn,host,icon){
+  var b=document.createElement("button");b.className="chip"+(on?" on":"");
+  if(icon){b.appendChild(icoEl(icon));b.appendChild(document.createTextNode(" "+label))}else b.textContent=label;
+  b.onclick=fn;host.appendChild(b);
 }
 function renderChips(){
   var c=$("chips");c.textContent="";
   mkChip("전체",filter==="전체",function(){filter="전체";subf="";render()},c);
-  mkChip("★ 즐겨찾기",filter==="즐겨찾기",function(){filter="즐겨찾기";subf="";render()},c);
-  CATS.forEach(function(k){mkChip(k.e+" "+k.n,filter===k.n,function(){filter=k.n;subf="";render()},c)});
+  mkChip("즐겨찾기",filter==="즐겨찾기",function(){filter="즐겨찾기";subf="";render()},c,"star");
+  CATS.forEach(function(k){mkChip(k.n,filter===k.n,function(){filter=k.n;subf="";render()},c,CATI[k.n])});
   var sc=$("subchips"),k=cat(filter);sc.textContent="";
   if(k){
     sc.hidden=false;
     mkChip("전체",!subf,function(){subf="";render()},sc);
-    k.s.forEach(function(s){mkChip((SUBE[s]||"")+" "+s,subf===s,function(){subf=s;render()},sc)});
+    k.s.forEach(function(s){mkChip(s,subf===s,function(){subf=s;render()},sc,SUBI[s]||CATI[k.n])});
   }else sc.hidden=true;
 }
 function render(){
@@ -441,10 +535,10 @@ function render(){
     var d=document.createElement("div");d.className="item";
     var ph=document.createElement("div");ph.className="ph";
     if(it.img){var im=document.createElement("img");im.src=it.img;im.loading="lazy";im.alt="";ph.appendChild(im)}
-    else{ph.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#hg"/></svg>');var em=document.createElement("span");em.textContent=emo(it);em.style.position="relative";ph.appendChild(em)}
+    else{ph.appendChild(icoEl(iname(it),"tile"))}
     d.appendChild(ph);
-    var tg=document.createElement("div");tg.className="tag";tg.textContent=emo(it);d.appendChild(tg);
-    if(it.fav){var s=document.createElement("div");s.className="star";s.textContent="★";d.appendChild(s)}
+    var tg=document.createElement("div");tg.className="tag";tg.appendChild(icoEl(iname(it)));d.appendChild(tg);
+    if(it.fav){var s=document.createElement("div");s.className="star";s.appendChild(icoEl("star"));d.appendChild(s)}
     var m=document.createElement("div");m.className="meta";
     var n=document.createElement("div");n.className="n";n.textContent=it.name||"이름 없음";
     var sb=document.createElement("div");sb.className="s";
@@ -463,7 +557,7 @@ $("q").oninput=render;
 
 function openDlg(it){
   cur=it||null;imgData=null;imgUrl=null;pf.raw=null;pf.mask=null;
-  $("ttl").textContent=(it?kit().si:kit().sn)+" "+(it?"옷 정보":"새 옷");
+  setIconText($("ttl"),it?"notebook":"sparkle",it?"옷 정보":"새 옷");
   $("name").value=it?it.name||"":"";$("cat").value=it&&cat(it.category)?it.category:(!it&&cat(filter)?filter:CATS[0].n);
   syncSub(it?it.sub:subf);
   $("season").value=it?it.season:SEASONS[0];$("price").value=it&&it.price?it.price:"";
@@ -481,7 +575,7 @@ function openDlg(it){
 }
 function setPic(src){
   var p=$("pic");p.textContent="";
-  if(src){var im=document.createElement("img");im.src=src;im.alt="";p.appendChild(im)}else p.textContent="🖼️ 갤러리에서 사진 선택";
+  if(src){var im=document.createElement("img");im.src=src;im.alt="";p.appendChild(im)}else{p.appendChild(icoEl("gallery","tile"));p.appendChild(document.createTextNode(" 갤러리에서 사진 선택"))}
 }
 $("add").onclick=function(){if(!db){alert("저장소에 연결되지 않았어요. 로그인 상태를 확인해 주세요.");return}openDlg(null)};
 $("pic").onclick=function(){$("file").click()};
@@ -545,17 +639,17 @@ $("del").onclick=async function(){
 var rec={list:[],use:{},next:0,wx:null,wxDone:false,wxStarted:false,sig:"",focus:null};
 var MAXREC=30,BATCH=4;
 var CONCEPTS=[
- {n:"출근복",e:"💼",t:.75,top:["셔츠","카라티","니트"],d:"단정하고 편안한 오피스 룩"},
- {n:"일상복",e:"🌿",t:.32,d:"무난하고 편한 데일리 룩"},
- {n:"면접복",e:"🤝",t:.97,neu:1,top:["셔츠"],d:"신뢰감을 주는 무채색 정장 룩"},
- {n:"데이트복",e:"💕",t:.6,pop:1,top:["셔츠","니트","카라티"],d:"깔끔한 기본에 포인트 하나"},
- {n:"주말 캐주얼",e:"☕",t:.25,d:"편하게 즐기는 주말 룩"},
- {n:"모임·파티",e:"🥂",t:.85,pop:1,top:["셔츠","니트"],d:"격식 있게, 조금 더 화려하게"},
- {n:"친구 약속",e:"🍻",t:.4,d:"부담 없이 멋을 낸 룩"},
- {n:"산책·여행",e:"🚶",t:.2,d:"오래 걸어도 편한 룩"},
- {n:"비즈니스 캐주얼",e:"📎",t:.65,top:["셔츠","카라티","니트"],d:"격식과 편안함 사이의 미팅 룩"},
- {n:"쇼핑·나들이",e:"🛍️",t:.38,d:"가볍게 나서기 좋은 룩"},
- {n:"운동",e:"🏃",sport:1,d:"몸이 가벼운 운동 룩"}
+ {n:"출근복",e:"briefcase",t:.75,top:["셔츠","카라티","니트"],d:"단정하고 편안한 오피스 룩"},
+ {n:"일상복",e:"tee",t:.32,d:"무난하고 편한 데일리 룩"},
+ {n:"면접복",e:"tie",t:.97,neu:1,top:["셔츠"],d:"신뢰감을 주는 무채색 정장 룩"},
+ {n:"데이트복",e:"heart",t:.6,pop:1,top:["셔츠","니트","카라티"],d:"깔끔한 기본에 포인트 하나"},
+ {n:"주말 캐주얼",e:"sun",t:.25,d:"편하게 즐기는 주말 룩"},
+ {n:"모임·파티",e:"sparkle",t:.85,pop:1,top:["셔츠","니트"],d:"격식 있게, 조금 더 화려하게"},
+ {n:"친구 약속",e:"star",t:.4,d:"부담 없이 멋을 낸 룩"},
+ {n:"산책·여행",e:"sneaker",t:.2,d:"오래 걸어도 편한 룩"},
+ {n:"비즈니스 캐주얼",e:"shirt",t:.65,top:["셔츠","카라티","니트"],d:"격식과 편안함 사이의 미팅 룩"},
+ {n:"쇼핑·나들이",e:"bag",t:.38,d:"가볍게 나서기 좋은 룩"},
+ {n:"운동",e:"ball",sport:1,d:"몸이 가벼운 운동 룩"}
 ];
 var FM={"티셔츠":.2,"반팔티":.15,"긴팔티":.25,"셔츠":.8,"카라티":.6,"니트":.55,"스웨터":.45,"후드":.1,"맨투맨":.15,"조끼":.65,"청바지":.3,"슬랙스":.9,"정장바지":1,"면바지":.6,"카고팬츠":.2,"조거팬츠":.15,"반바지":.1,"코트":.8,"트렌치코트":.85,"재킷":.7,"블레이저":.95,"양복":1,"패딩":.3,"점퍼":.3,"바람막이":.2,"야상":.3,"가디건":.5,"플리스":.2,"스니커즈":.3,"운동화":.15,"구두":1,"로퍼":.8,"부츠":.55,"샌들":.1,"슬리퍼":.05,"백팩":.3,"크로스백":.35,"숄더백":.55,"토트백":.6,"서류가방":.95,"클러치":.7,"파우치":.45,"에코백":.2,"시계":.7,"반지":.4,"볼캡":.15,"비니":.15,"버킷햇":.15,"안경":.5,"선글라스":.35,"벨트":.8,"넥타이":1,"스카프":.5,"머플러":.45,"장갑":.5,"양말":.4,"지갑":.6};
 var NEUTRAL=["검정","블랙","black","흰","화이트","white","아이보리","회색","그레이","gray","grey","베이지","네이비","navy","카키","브라운","갈색","차콤","데님","청"];
@@ -701,7 +795,7 @@ function wxLine(){
   var d=tomorrow(),lab=(d.getMonth()+1)+"월 "+d.getDate()+"일("+"일월화수목금토".charAt(d.getDay())+")";
   if(rec.wx){
     var avg=(rec.wx.tmax+rec.wx.tmin)/2;
-    return "내일 "+lab+" · "+rec.wx.place+" 최저 "+Math.round(rec.wx.tmin)+"° / 최고 "+Math.round(rec.wx.tmax)+"° · "+feel(avg)+(rec.wx.rain>=50?" · 비 올 확률 "+rec.wx.rain+"% ☂️":"");
+    return "내일 "+lab+" · "+rec.wx.place+" 최저 "+Math.round(rec.wx.tmin)+"° / 최고 "+Math.round(rec.wx.tmax)+"° · "+feel(avg)+(rec.wx.rain>=50?" · 비 올 확률 "+rec.wx.rain+"% (우산 챙기세요)":"");
   }
   return rec.wxDone?"내일 "+lab+" · 날씨를 불러오지 못해 계절 기준으로 골랐어요":"내일 "+lab+" · 날씨를 확인하는 중…";
 }
@@ -709,13 +803,13 @@ function outfitCard(title,right,ids,desc,btns,anchorId,full){
   var its=ids.map(itemById).filter(Boolean);
   if(!its.length)return null;
   var card=hh("div","tmc"+(full?" full":"")),hd=hh("div","tmch");
-  hd.appendChild(hh("span","ct",title));hd.appendChild(hh("span","oc2",right||colorsOf(its)));
+  var tt=hh("span","ct");if(title&&typeof title==="object"){tt.appendChild(icoEl(title.i));tt.appendChild(document.createTextNode(" "+title.t))}else tt.textContent=title;hd.appendChild(tt);hd.appendChild(hh("span","oc2",right||colorsOf(its)));
   card.appendChild(hd);
   var n=its.length,cols=n<=2?2:n===3?3:n===4?2:3,g=hh("div","og");
   g.style.gridTemplateColumns="repeat("+cols+",1fr)";
   its.forEach(function(it,i){
     var t=hh("div","ot");
-    if(it.img){var im=document.createElement("img");im.src=it.img;im.alt="";t.appendChild(im)}else t.appendChild(document.createTextNode(emo(it)));
+    if(it.img){var im=document.createElement("img");im.src=it.img;im.alt="";t.appendChild(im)}else t.appendChild(icoEl(iname(it),"tile"));
     t.appendChild(hh("div","ol",it.name||it.category));
     var cn="ot";
     if(anchorId&&it.id===anchorId)cn+=" anchor";
@@ -727,7 +821,7 @@ function outfitCard(title,right,ids,desc,btns,anchorId,full){
   if(desc)card.appendChild(hh("div","cd",desc));
   if(btns&&btns.length){
     var f=hh("div","tmf");
-    btns.forEach(function(bt){var e=hh("button","sb",bt.t);e.onclick=function(){bt.fn(e)};f.appendChild(e)});
+    btns.forEach(function(bt){var e=bt.i?hi("button","sb",bt.i,bt.t):hh("button","sb",bt.t);e.onclick=function(){bt.fn(e)};f.appendChild(e)});
     card.appendChild(f);
   }
   return card;
@@ -742,11 +836,11 @@ function renderTm(force){
   var sig=[th,rec.wxDone,hasTB,rec.list.map(function(o){return o.key+o.ids.map(function(id){var i=itemById(id);return i?(i.name||"")+(i.img||"").length:"x"}).join(",")}).join(";")].join("#");
   if(!force&&sig===rec.sig)return;
   rec.sig=sig;
-  $("tmt").textContent=kit().tm+" 내일의 코디";
+  setIconText($("tmt"),"sun","내일의 코디");
   var w=$("tmw");w.textContent="";
   w.appendChild(document.createTextNode(wxLine()));
   if(rec.wxDone){
-    var lb=hh("button","lnk","📍 위치 갱신");
+    var lb=hi("button","lnk","pin","위치 갱신");
     lb.onclick=function(){try{localStorage.removeItem("closet-loc")}catch(e){}rec.wxDone=false;rec.wx=null;rec.list=[];rec.use={};rec.next=0;renderTm(true);loadWx()};
     w.appendChild(lb);
   }
@@ -755,8 +849,8 @@ function renderTm(force){
   if(!rec.wxDone){row.appendChild(hh("div","tmhint","코디를 고르는 중…"));$("tmb").hidden=true;return}
   var dt=tomorrow(),dl=(dt.getMonth()+1)+"/"+dt.getDate();
   rec.list.forEach(function(o){
-    var card=outfitCard(o.c.e+" "+o.c.n,"",o.ids,o.c.d,[{t:"💾 저장",fn:function(bt){
-      saveOutfit({name:o.c.n+" ("+dl+")",concept:o.c.n,ids:o.ids}).then(function(){bt.textContent="✔ 저장됨";bt.disabled=true});
+    var card=outfitCard({i:o.c.e,t:o.c.n},"",o.ids,o.c.d,[{i:"bookmark",t:"저장",fn:function(bt){
+      saveOutfit({name:o.c.n+" ("+dl+")",concept:o.c.n,ids:o.ids}).then(function(){bt.textContent="저장됨 ✓";bt.disabled=true});
     }}],null,false);
     if(card)row.appendChild(card);
   });
@@ -816,7 +910,7 @@ function renderBd(){
     var it=bd.sel[k]?itemById(bd.sel[k]):null,t=hh("div","bs"+(it?" on":""));
     t.appendChild(hh("div","bl",s.c));
     if(it){
-      if(it.img){var im=document.createElement("img");im.src=it.img;im.alt="";t.appendChild(im)}else t.appendChild(document.createTextNode(emo(it)));
+      if(it.img){var im=document.createElement("img");im.src=it.img;im.alt="";t.appendChild(im)}else t.appendChild(icoEl(iname(it),"tile"));
       t.appendChild(hh("div","bn",it.name||it.sub||it.category));
     }else t.appendChild(hh("span","plus","＋"));
     t.onclick=function(){openIp(k)};
@@ -825,12 +919,12 @@ function renderBd(){
 }
 function openIp(k){
   var cn=SLOTS[k].c,list=items.filter(function(i){return i.category===cn});
-  $("ip-t").textContent=kit().pk+" "+cn+" 고르기 "+kit().pk;
+  setIconText($("ip-t"),"flower",cn+" 고르기");
   var g=$("ip-g");g.textContent="";
   if(!list.length)g.appendChild(hh("div","rcempty","등록된 "+cn+"이(가) 없어요.\n먼저 옷장에 등록해 주세요."));
   list.forEach(function(it){
     var t=hh("div","ot");
-    if(it.img){var im=document.createElement("img");im.src=it.img;im.alt="";t.appendChild(im)}else t.appendChild(document.createTextNode(emo(it)));
+    if(it.img){var im=document.createElement("img");im.src=it.img;im.alt="";t.appendChild(im)}else t.appendChild(icoEl(iname(it),"tile"));
     t.appendChild(hh("div","ol",it.name||it.category));
     if(bd.sel[k]===it.id)t.className="ot anchor";
     t.onclick=function(){
@@ -867,7 +961,7 @@ $("bd-auto").onclick=function(){
   if(!o){$("bd-i").textContent="상의와 하의를 먼저 등록해 주세요.";return}
   bd.sel=SLOTS.map(function(){return null});fillSlotsFromIds(o.ids);
   $("bd-c").value=c.n;
-  $("bd-i").textContent=c.e+" "+c.n+" · "+c.d;
+  $("bd-i").textContent=c.n+" · "+c.d;
   renderBd();
 };
 $("bd-s").onclick=async function(){
@@ -892,12 +986,12 @@ $("bd-del").onclick=async function(){
 function renderOC(){
   var b=$("oc-b");b.textContent="";
   $("oc-t").textContent=oc.pick?"코디 선택 · "+oc.pick:"내 코디";
-  if(!outfits.length){b.appendChild(hh("div","rcempty","아직 저장한 코디가 없어요.\n'코디 만들기'나 추천 코디의 💾 저장으로 모아 보세요."));return}
+  if(!outfits.length){b.appendChild(hh("div","rcempty","아직 저장한 코디가 없어요.\n'코디 만들기'나 추천 코디의 '저장' 버튼으로 모아 보세요."));return}
   outfits.forEach(function(o){
     var btns=oc.pick
-      ?[{t:"✔ 이 날 입었어요",fn:function(){addLog(oc.pick,o.ids,o.name).then(function(){$("oc").close();toast("입은 날로 기록했어요")})}}]
-      :[{t:"📅 오늘 입었어요",fn:function(bt){addLog(ymd(new Date()),o.ids,o.name).then(function(){bt.textContent="✔ 기록됨";bt.disabled=true})}},
-        {t:"✏️ 수정",fn:function(){$("oc").close();openBuilder({edit:o,ids:o.ids,name:o.name,concept:o.concept})}}];
+      ?[{i:"check",t:"이 날 입었어요",fn:function(){addLog(oc.pick,o.ids,o.name).then(function(){$("oc").close();toast("입은 날로 기록했어요")})}}]
+      :[{i:"calendar",t:"오늘 입었어요",fn:function(bt){addLog(ymd(new Date()),o.ids,o.name).then(function(){bt.textContent="기록됨 ✓";bt.disabled=true})}},
+        {i:"pencil",t:"수정",fn:function(){$("oc").close();openBuilder({edit:o,ids:o.ids,name:o.name,concept:o.concept})}}];
     var card=outfitCard(o.name||"내 코디","",o.ids,o.concept?"컨셉 · "+o.concept:"",btns,null,true);
     if(card)b.appendChild(card);
   });
@@ -924,14 +1018,14 @@ function renderCal(){
   var ls=byDate[cal.sel]||[];
   p.appendChild(hh("div","calsel",cal.sel+" · "+(ls.length?ls.length+"건 기록":"기록이 없어요")));
   ls.forEach(function(l){
-    var del={t:"🗑️ 기록 삭제",fn:function(){if(confirm("이 기록을 삭제할까요?"))delLog(l)}};
+    var del={i:"trash",t:"기록 삭제",fn:function(){if(confirm("이 기록을 삭제할까요?"))delLog(l)}};
     var card=outfitCard(l.name||"입은 옷","",l.ids,"",[del],null,true);
     if(!card){card=hh("div","tmc full");card.appendChild(hh("div","cd",(l.name||"입은 옷")+" (옷이 삭제되어 사진이 없어요)"));var f=hh("div","tmf"),e=hh("button","sb",del.t);e.onclick=del.fn;f.appendChild(e);card.appendChild(f)}
     p.appendChild(card);
   });
   var row=hh("div","tmf");
-  var b1=hh("button","sb","💾 내 코디에서 선택");b1.onclick=function(){oc.pick=cal.sel;openOC()};
-  var b2=hh("button","sb","🧵 새로 만들어 기록");b2.onclick=function(){openBuilder({logDate:cal.sel})};
+  var b1=hi("button","sb","notebook","내 코디에서 선택");b1.onclick=function(){oc.pick=cal.sel;openOC()};
+  var b2=hi("button","sb","hanger","새로 만들어 기록");b2.onclick=function(){openBuilder({logDate:cal.sel})};
   row.appendChild(b1);row.appendChild(b2);p.appendChild(row);
 }
 function openCal(){var n=new Date();cal.y=n.getFullYear();cal.m=n.getMonth();cal.sel=ymd(n);renderCal();$("cl").showModal()}
@@ -961,12 +1055,12 @@ function findMatches(a){
 }
 function renderMt(){
   var b=$("mt-b");b.textContent="";
-  b.appendChild(hh("div","info",emo(mtA)+" "+(mtA.name||mtA.category)+" 와(과) 어울리는 코디 · "+wxLine()));
+  b.appendChild(hh("div","info",(mtA.name||mtA.category)+" 와(과) 어울리는 코디 · "+wxLine()));
   var res=findMatches(mtA);
   if(!res.length){b.appendChild(hh("div","rcempty","이 옷과 맞출 상의·하의가 더 필요해요.\n옷을 더 등록해 주세요."));return}
   res.forEach(function(o){
-    var card=outfitCard(o.c.e+" "+o.c.n,"",o.ids,o.c.d,[{t:"💾 저장",fn:function(bt){
-      saveOutfit({name:(mtA.name||mtA.category)+" · "+o.c.n,concept:o.c.n,ids:o.ids}).then(function(){bt.textContent="✔ 저장됨";bt.disabled=true});
+    var card=outfitCard({i:o.c.e,t:o.c.n},"",o.ids,o.c.d,[{i:"bookmark",t:"저장",fn:function(bt){
+      saveOutfit({name:(mtA.name||mtA.category)+" · "+o.c.n,concept:o.c.n,ids:o.ids}).then(function(){bt.textContent="저장됨 ✓";bt.disabled=true});
     }}],mtA.id,true);
     if(card)b.appendChild(card);
   });
@@ -1223,8 +1317,8 @@ function drawBe(){
 function renderBeTools(){
   var hints={wand:"지울 배경 부분을 한 번 눌러 보세요. 비슷한 색이 한꺼번에 지워져요.",erase:"손가락으로 문질러서 지워요.",restore:"손가락으로 문질러서 되살려요."};
   var m=$("be-m");m.textContent="";
-  [["wand","👆 탭해서 지우기"],["erase","🧽 지우개"],["restore","✏️ 복원"]].forEach(function(t){
-    var b=hh("button","sb"+(be.mode===t[0]?" on":""),t[1]);
+  [["wand","sparkle","탭해서 지우기"],["erase","scissors","지우개"],["restore","pencil","복원"]].forEach(function(t){
+    var b=hi("button","sb"+(be.mode===t[0]?" on":""),t[1],t[2]);
     b.onclick=function(){be.mode=t[0];renderBeTools()};
     m.appendChild(b);
   });
@@ -1293,16 +1387,16 @@ function renderMb(){
     var nm=document.createElement("input");nm.className="f";nm.placeholder="이름 (비우면 종류로 저장)";nm.value=e.name;nm.oninput=function(){e.name=nm.value};r.appendChild(nm);
     var cl=document.createElement("input");cl.className="f";cl.placeholder="색상";cl.value=e.color;cl.oninput=function(){e.color=cl.value};r.appendChild(cl);
     var cc=hh("div","chips");
-    CATS.forEach(function(k){var b=hh("button","chip"+(e.cat===k.n?" on":""),k.e+" "+k.n);b.onclick=function(){e.cat=k.n;e.sub="";mb.last=k.n;renderMb()};cc.appendChild(b)});
+    CATS.forEach(function(k){var b=hi("button","chip"+(e.cat===k.n?" on":""),CATI[k.n],k.n);b.onclick=function(){e.cat=k.n;e.sub="";mb.last=k.n;renderMb()};cc.appendChild(b)});
     r.appendChild(cc);
     var ct=cat(e.cat);
     if(ct){
       var sc=hh("div","chips s");
-      ct.s.forEach(function(sn){var b=hh("button","chip"+(e.sub===sn?" on":""),(SUBE[sn]||"")+" "+sn);b.onclick=function(){e.sub=(e.sub===sn?"":sn);renderMb()};sc.appendChild(b)});
+      ct.s.forEach(function(sn){var b=hi("button","chip"+(e.sub===sn?" on":""),SUBI[sn]||CATI[e.cat],sn);b.onclick=function(){e.sub=(e.sub===sn?"":sn);renderMb()};sc.appendChild(b)});
       r.appendChild(sc);
     }
     var bt=hh("div","mbb");
-    var b1=hh("button","sb","🎨 배경 편집");
+    var b1=hi("button","sb","palette","배경 편집");
     b1.onclick=function(){
       openBg(e.raw,e.mask,e.fill,function(mask,fill){
         e.mask=mask;e.fill=fill;e.url=mask?renderOut(e.raw,mask,fill):plainUrl(e.raw);
@@ -1311,7 +1405,7 @@ function renderMb(){
         renderMb();
       });
     };
-    var b2=hh("button","sb","🗑️ 삭제");
+    var b2=hi("button","sb","trash","삭제");
     b2.onclick=function(){mb.list.splice(idx,1);renderMb()};
     bt.appendChild(b1);bt.appendChild(b2);r.appendChild(bt);
     c.appendChild(r);L.appendChild(c);
@@ -1360,7 +1454,7 @@ $("mb-auto").onchange=function(){pf.auto=this.checked;try{localStorage.setItem("
 /* ===== 다이어리 테마 (따뜻한 색 + 귀여운 이모티콘) ===== */
 var THEMES={
   diary:{
-    k:{orn:"🌼 ✨ 👕 ✨ 🌼",empty:"🧺",sn:"✨",si:"📒",pk:"🌼",tm:"🌤️"},
+    k:{},
     x:{rad:"14px",drad:"24px",hfont:'Jua,"Noto Sans KR",sans-serif'},
     l:{bg:"#fff6e8",card:"#fffdf8",ink:"#4a3a30",sub:"#8c7a6b",line:"#f0dfc8",accent:"#e0673a","accent-ink":"#ffffff",gold:"#b9770e",chip:"#ffeccf",pat:"rgba(224,160,96,.32)"},
     d:{bg:"#2a211b",card:"#352a22",ink:"#f7e9d8",sub:"#bda58f",line:"#4a3a2f",accent:"#ff9a6b","accent-ink":"#2a211b",gold:"#f2c066",chip:"#44352b",pat:"rgba(255,200,150,.14)"}}
@@ -1375,7 +1469,7 @@ function applyTheme(){
   var dark=!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),set=dark?t.d:t.l;
   Object.keys(set).forEach(function(k){r.style.setProperty("--"+k,set[k])});
   Object.keys(t.x).forEach(function(k){r.style.setProperty("--"+k,t.x[k])});
-  $("orn").textContent=t.k.orn;$("lorn").textContent=t.k.orn;$("eem").textContent=t.k.empty;
+  fillOrn($("orn"));fillOrn($("lorn"));$("eem").textContent="";$("eem").appendChild(icoEl("basket","tile"));
   renderTm(true);
 }
 applyTheme();
