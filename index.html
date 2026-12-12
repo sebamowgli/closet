@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#fff6e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2a211b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1813" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="내 옷장">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>내 옷장 version 9.1</title>
+<title>내 옷장 version 9.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&family=Gowun+Batang:wght@700&display=swap">
@@ -341,8 +341,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="hang"><svg viewBox="0 0 240 82" aria-hidden="true"><path d="M120 40V30C120 24 130 22 130 14A10 10 0 0 0 110 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 40L16 70Q10 72 12 77H228Q230 72 224 70Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
   <h1>내 옷장</h1></div>
   <div class="orn" id="orn"></div>
-  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.1</span></div>
+  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.2</span></div>
 </header>
+<div class="thp" id="thp"></div>
 <section class="tm" id="tm" hidden>
   <div class="tmh"><div class="tmt" id="tmt">내일의 코디</div><div class="tmw" id="tmw"></div></div>
   <div class="tmr" id="tmr"></div>
@@ -1451,24 +1452,38 @@ $("mb-fg").onchange=function(){var f=Array.prototype.slice.call(this.files);this
 $("mb-auto").onchange=function(){pf.auto=this.checked;try{localStorage.setItem("closet-bgauto",pf.auto?"1":"0")}catch(e){}};
 /* ===== /사진 처리 ===== */
 
-/* ===== 다이어리 테마 (따뜻한 색 + 귀여운 이모티콘) ===== */
-var THEMES={
-  diary:{
-    k:{},
-    x:{rad:"14px",drad:"24px",hfont:'Jua,"Noto Sans KR",sans-serif'},
-    l:{bg:"#fff6e8",card:"#fffdf8",ink:"#4a3a30",sub:"#8c7a6b",line:"#f0dfc8",accent:"#e0673a","accent-ink":"#ffffff",gold:"#b9770e",chip:"#ffeccf",pat:"rgba(224,160,96,.32)"},
-    d:{bg:"#2a211b",card:"#352a22",ink:"#f7e9d8",sub:"#bda58f",line:"#4a3a2f",accent:"#ff9a6b","accent-ink":"#2a211b",gold:"#f2c066",chip:"#44352b",pat:"rgba(255,200,150,.14)"}}
+/* ===== 다이어리 테마 · 색상 3가지 (브라운 · 포레스트 · 네이비) ===== */
+var THEMES={diary:{k:{},x:{rad:"14px",drad:"24px",hfont:'Jua,"Noto Sans KR",sans-serif'}}};
+var PAL={
+  moca:{s:"모카 브라운",
+    l:{bg:"#f6eee3",card:"#fffaf3",ink:"#3b2a20",sub:"#86705f",line:"#e6d6c2",accent:"#7a5238","accent-ink":"#fbf1e2",gold:"#a9814f",chip:"#efe2d0",pat:"rgba(122,82,56,.16)"},
+    d:{bg:"#1f1813",card:"#2a211a",ink:"#f1e4d3",sub:"#b39c86",line:"#43352a",accent:"#d2a679","accent-ink":"#1f1813",gold:"#d9b98a",chip:"#342a21",pat:"rgba(217,185,138,.12)"}},
+  forest:{s:"포레스트",
+    l:{bg:"#f3f1e8",card:"#fdfcf7",ink:"#26301f",sub:"#6f7766",line:"#dedcc9",accent:"#3d5a45","accent-ink":"#f3ecd4",gold:"#a98f4e",chip:"#e8e6d3",pat:"rgba(61,90,69,.15)"},
+    d:{bg:"#131914",card:"#1c241d",ink:"#ece8d6",sub:"#a0a892",line:"#304033",accent:"#d4bd7e","accent-ink":"#131914",gold:"#d4bd7e",chip:"#233026",pat:"rgba(212,189,126,.10)"}},
+  navy:{s:"네이비",
+    l:{bg:"#f4f1ea",card:"#fffdf8",ink:"#1d2638",sub:"#6b7284",line:"#dcd7c8",accent:"#26344d","accent-ink":"#f4ead2",gold:"#a8863f",chip:"#ebe6d8",pat:"rgba(38,52,77,.12)"},
+    d:{bg:"#0f1626",card:"#172036",ink:"#ece6d6",sub:"#9aa3b8",line:"#2a3550",accent:"#d4b673","accent-ink":"#0f1626",gold:"#d4b673",chip:"#1e2a45",pat:"rgba(212,182,115,.10)"}}
 };
+var PAL_KEYS=["moca","forest","navy"],pal="moca";
+try{pal=localStorage.getItem("closet-pal")||"moca"}catch(e){}
+if(!PAL[pal])pal="moca";
 var th="diary";
 var TOKENS=["bg","card","ink","sub","line","accent","accent-ink","gold","chip","pat","rad","drad","hfont"];
 function kit(){return THEMES[th].k}
 function applyTheme(){
-  var r=document.documentElement,t=THEMES[th];
+  var r=document.documentElement,t=THEMES[th],pv=PAL[pal];
   r.setAttribute("data-th",th);
   TOKENS.forEach(function(k){r.style.removeProperty("--"+k)});
-  var dark=!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),set=dark?t.d:t.l;
+  var dark=!!(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches),set=dark?pv.d:pv.l;
   Object.keys(set).forEach(function(k){r.style.setProperty("--"+k,set[k])});
   Object.keys(t.x).forEach(function(k){r.style.setProperty("--"+k,t.x[k])});
+  var h=$("thp");h.textContent="색상 ";
+  PAL_KEYS.forEach(function(k){
+    var b=document.createElement("button");b.className=k===pal?"on":"";b.textContent=PAL[k].s;
+    b.onclick=function(){pal=k;try{localStorage.setItem("closet-pal",k)}catch(e){}applyTheme()};
+    h.appendChild(b);
+  });
   fillOrn($("orn"));fillOrn($("lorn"));$("eem").textContent="";$("eem").appendChild(icoEl("basket","tile"));
   renderTm(true);
 }
