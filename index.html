@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>내 옷장 version 9.2</title>
+<title>내 옷장 version 9.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&family=Gowun+Batang:wght@700&display=swap">
@@ -282,6 +282,16 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .pkh .ic,.tt .ic{width:1.3em;height:1.3em;vertical-align:-.3em}
 .orn{display:flex;justify-content:center;align-items:center;white-space:nowrap}
 @media (prefers-color-scheme:dark){.ic{background:#fff6e6;border-radius:28%;padding:.1em;box-sizing:content-box}.ic.tile{padding:12%}.item .tag .ic,.item .star .ic{background:none}}
+.sbar{margin:0 0 4px}
+.sbar1{display:flex;align-items:center;gap:10px}
+.sbar1>span,.sbar2>span{color:var(--sub);font-size:15px;min-width:42px}
+.sbar1 .sel{flex:1}
+.sbar .f{font-size:16px;padding:9px 10px;min-height:42px}
+.sbar2{display:flex;align-items:center;gap:6px;margin-top:8px}
+.sbar2 .f{flex:1;min-width:0}
+.sbar2 em{font-style:normal;color:var(--sub)}
+.sbar2 .sb{flex:none;padding:9px 10px;font-size:14px}
+input[type=date].f{min-height:44px}
 </style>
 </head>
 <body>
@@ -341,7 +351,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <div class="hang"><svg viewBox="0 0 240 82" aria-hidden="true"><path d="M120 40V30C120 24 130 22 130 14A10 10 0 0 0 110 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 40L16 70Q10 72 12 77H228Q230 72 224 70Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
   <h1>내 옷장</h1></div>
   <div class="orn" id="orn"></div>
-  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.2</span></div>
+  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.3</span></div>
 </header>
 <div class="thp" id="thp"></div>
 <section class="tm" id="tm" hidden>
@@ -351,6 +361,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 </section>
 <div class="acts3" id="acts3" hidden><button class="a3" id="b-new" data-i="hanger">코디 만들기</button><button class="a3" id="b-my" data-i="notebook">내 코디</button><button class="a3" id="b-cal" data-i="calendar">입은 날</button></div>
 <input class="search" id="q" placeholder="이름, 브랜드, 색상 검색" type="search">
+<div class="sbar">
+  <div class="sbar1"><span>정렬</span><div class="sel"><select class="f" id="sort" tabindex="-1"></select></div></div>
+  <div class="sbar2"><span>구매일</span><input class="f" type="date" id="df" aria-label="구매일 시작"><em>~</em><input class="f" type="date" id="dt" aria-label="구매일 끝"><button class="sb" id="dclr">초기화</button></div>
+</div>
 <div class="chips" id="chips"></div>
 <div class="chips s" id="subchips" hidden></div>
 <div class="grid" id="grid"></div>
@@ -376,6 +390,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <div><label>계절</label><div class="sel"><select class="f" id="season" tabindex="-1"></select></div></div>
       <div><label>가격 (원)</label><input class="f" id="price" type="number" inputmode="numeric" min="0" placeholder="0"></div>
     </div>
+    <div><label>구매일</label><input class="f" id="buy" type="date"></div>
     <div class="row">
       <div><label>색상</label><input class="f" id="color" placeholder="네이비"></div>
       <div><label>사이즈</label><input class="f" id="size" placeholder="M"></div>
@@ -420,6 +435,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <input type="file" id="mb-fc" accept="image/*" capture="environment" hidden>
   <input type="file" id="mb-fg" accept="image/jpeg,image/png,image/webp" multiple hidden>
   <div class="fr"><span data-i="scissors">배경 자동 삭제</span><label class="sw"><input type="checkbox" id="mb-auto"><i></i></label></div>
+  <div><label>구매일 (선택 · 담은 옷 전체에 적용)</label><input class="f" id="mb-buy" type="date"></div>
   <div class="info" id="mb-i"></div>
   <div class="mbl" id="mb-l"></div>
 </div></dialog>
@@ -528,9 +544,10 @@ function render(){
     if(filter==="즐겨찾기"&&!it.fav)return false;
     if(filter!=="전체"&&filter!=="즐겨찾기"&&it.category!==filter)return false;
     if(subf&&it.sub!==subf)return false;
-    if(q&&[it.name,it.brand,it.color,it.memo,it.sub].join(" ").toLowerCase().indexOf(q)<0)return false;
+    if(q&&[it.name,it.brand,it.color,it.memo,it.sub,it.buy].join(" ").toLowerCase().indexOf(q)<0)return false;
+    if(df||dtv){if(!it.buy)return false;if(df&&it.buy<df)return false;if(dtv&&it.buy>dtv)return false}
     return true;
-  }).sort(function(a,b){return (b.created||0)-(a.created||0)});
+  }).sort(cmpItems);
   var g=$("grid");g.textContent="";
   list.forEach(function(it){
     var d=document.createElement("div");d.className="item";
@@ -543,7 +560,7 @@ function render(){
     var m=document.createElement("div");m.className="meta";
     var n=document.createElement("div");n.className="n";n.textContent=it.name||"이름 없음";
     var sb=document.createElement("div");sb.className="s";
-    sb.textContent=[it.sub||it.category,it.color].filter(Boolean).join(" · ")+(it.worn?" · "+it.worn+"회 착용":"");
+    sb.textContent=[it.sub||it.category,it.color].filter(Boolean).join(" · ")+(it.worn?" · "+it.worn+"회 착용":"")+(it.buy?" · "+it.buy.slice(0,7).replace("-",".")+" 구매":"");
     m.appendChild(n);m.appendChild(sb);
     if(it.price){var p=document.createElement("div");p.className="pr";p.textContent=won(it.price);m.appendChild(p)}
     d.appendChild(m);d.onclick=function(){openDlg(it)};g.appendChild(d);
@@ -561,7 +578,7 @@ function openDlg(it){
   setIconText($("ttl"),it?"notebook":"sparkle",it?"옷 정보":"새 옷");
   $("name").value=it?it.name||"":"";$("cat").value=it&&cat(it.category)?it.category:(!it&&cat(filter)?filter:CATS[0].n);
   syncSub(it?it.sub:subf);
-  $("season").value=it?it.season:SEASONS[0];$("price").value=it&&it.price?it.price:"";
+  $("season").value=it?it.season:SEASONS[0];$("price").value=it&&it.price?it.price:"";$("buy").value=it&&it.buy?it.buy:"";
   $("color").value=it?it.color||"":"";$("size").value=it?it.size||"":"";
   $("brand").value=it?it.brand||"":"";$("memo").value=it?it.memo||"":"";
   $("favsw").checked=!!(it&&it.fav);
@@ -609,7 +626,7 @@ $("save").onclick=async function(){
   try{
     var data={
       name:$("name").value.trim(),category:$("cat").value,sub:$("sub").value,season:$("season").value,
-      price:Math.max(0,Number($("price").value)||0),color:$("color").value.trim(),size:$("size").value.trim(),
+      price:Math.max(0,Number($("price").value)||0),buy:$("buy").value||"",color:$("color").value.trim(),size:$("size").value.trim(),
       brand:$("brand").value.trim(),memo:$("memo").value.trim(),fav:$("favsw").checked
     };
     if(imgUrl){data.img=imgUrl;data.imgId=""}
@@ -1376,7 +1393,7 @@ $("be-ok").onclick=function(){var cb=be.cb;$("be").close();if(cb)cb(be.mask,be.f
 
 /* --- 여러 장 한번에 등록 --- */
 var mb={list:[],last:"상의"};
-function openMb(){mb.list=[];$("mb-auto").checked=pf.auto;$("mb-i").textContent="";renderMb();$("mb").showModal()}
+function openMb(){mb.list=[];$("mb-buy").value="";$("mb-auto").checked=pf.auto;$("mb-i").textContent="";renderMb();$("mb").showModal()}
 function renderMb(){
   var L=$("mb-l");L.textContent="";
   $("mb-ok").textContent="등록"+(mb.list.length?" ("+mb.list.length+")":"");
@@ -1436,7 +1453,7 @@ async function saveMb(){
     for(var i=0;i<n;i++){
       var e=mb.list[i];
       $("mb-i").textContent="저장 중… ("+(i+1)+"/"+n+")";
-      await col.doc(rid("c")).set({name:e.name.trim()||e.sub||e.cat,category:e.cat,sub:e.sub||"",season:"사계절",price:0,color:(e.color||"").trim(),size:"",brand:"",memo:"",fav:false,img:e.url,imgId:"",created:base+i,worn:0,lastWorn:""});
+      await col.doc(rid("c")).set({name:e.name.trim()||e.sub||e.cat,category:e.cat,sub:e.sub||"",season:"사계절",price:0,buy:$("mb-buy").value||"",color:(e.color||"").trim(),size:"",brand:"",memo:"",fav:false,img:e.url,imgId:"",created:base+i,worn:0,lastWorn:""});
     }
     mb.list=[];$("mb").close();toast(n+"벌을 등록했어요");
   }catch(x){$("mb-i").textContent="저장하지 못했어요. 다시 시도해 주세요."}
@@ -1451,6 +1468,40 @@ $("mb-fc").onchange=function(){var f=Array.prototype.slice.call(this.files);this
 $("mb-fg").onchange=function(){var f=Array.prototype.slice.call(this.files);this.value="";if(f.length)addFiles(f)};
 $("mb-auto").onchange=function(){pf.auto=this.checked;try{localStorage.setItem("closet-bgauto",pf.auto?"1":"0")}catch(e){}};
 /* ===== /사진 처리 ===== */
+
+/* ===== 정렬 · 구매일 기간 검색 ===== */
+var SORTS=[["new","최근 등록순"],["buyAsc","구매일 빠른순"],["buyDesc","구매일 늦은순"],["priceDesc","가격 높은순"],["priceAsc","가격 낮은순"],["name","이름순"],["wornDesc","많이 입은 순"],["wornAsc","적게 입은 순"]];
+var sortKey="new",df="",dtv="";
+try{var sk=localStorage.getItem("closet-sort");if(sk&&SORTS.some(function(x){return x[0]===sk}))sortKey=sk}catch(e){}
+function cmpItems(a,b){
+  var k=sortKey,byNew=(b.created||0)-(a.created||0);
+  if(k==="buyAsc"||k==="buyDesc"){
+    var x=a.buy||"",y=b.buy||"";
+    if(!x&&!y)return byNew;
+    if(!x)return 1;
+    if(!y)return -1;
+    if(x===y)return byNew;
+    return k==="buyAsc"?(x<y?-1:1):(x<y?1:-1);
+  }
+  if(k==="priceDesc")return ((b.price||0)-(a.price||0))||byNew;
+  if(k==="priceAsc")return ((a.price||0)-(b.price||0))||byNew;
+  if(k==="name")return (a.name||"").localeCompare(b.name||"","ko")||byNew;
+  if(k==="wornDesc")return ((b.worn||0)-(a.worn||0))||byNew;
+  if(k==="wornAsc")return ((a.worn||0)-(b.worn||0))||byNew;
+  return byNew;
+}
+fill($("sort"),SORTS.map(function(x){return x[1]}));
+$("sort").value=SORTS.filter(function(x){return x[0]===sortKey})[0][1];
+$("sort").onchange=function(){
+  var m=SORTS.filter(function(x){return x[1]===$("sort").value})[0];
+  sortKey=m?m[0]:"new";
+  try{localStorage.setItem("closet-sort",sortKey)}catch(e){}
+  render();
+};
+$("df").oninput=function(){df=this.value;render()};
+$("dt").oninput=function(){dtv=this.value;render()};
+$("dclr").onclick=function(){df="";dtv="";$("df").value="";$("dt").value="";render()};
+/* ===== /정렬 ===== */
 
 /* ===== 다이어리 테마 · 색상 3가지 (브라운 · 포레스트 · 네이비) ===== */
 var THEMES={diary:{k:{},x:{rad:"14px",drad:"24px",hfont:'Jua,"Noto Sans KR",sans-serif'}}};
