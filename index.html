@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>내 옷장 version 9.4</title>
+<title>내 옷장 version 9.5</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@700&family=Gowun+Batang:wght@700&display=swap">
@@ -356,7 +356,7 @@ input[type=date].f{min-height:44px}
   <div class="hang"><svg viewBox="0 0 240 82" aria-hidden="true"><path d="M120 40V30C120 24 130 22 130 14A10 10 0 0 0 110 14" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 40L16 70Q10 72 12 77H228Q230 72 224 70Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
   <h1>내 옷장</h1></div>
   <div class="orn" id="orn"></div>
-  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.4</span></div>
+  <div class="stat"><div class="sub" id="count">불러오는 중…</div><span class="vr">version 9.5</span></div>
 </header>
 <div class="thp" id="thp"></div>
 <section class="tm" id="tm" hidden>
@@ -560,14 +560,12 @@ function render(){
     if(it.img){var im=document.createElement("img");im.src=it.img;im.loading="lazy";im.alt="";ph.appendChild(im)}
     else{ph.appendChild(icoEl(iname(it),"tile"))}
     d.appendChild(ph);
-    var tg=document.createElement("div");tg.className="tag";tg.appendChild(icoEl(iname(it)));d.appendChild(tg);
     if(it.fav){var s=document.createElement("div");s.className="star";s.appendChild(icoEl("star"));d.appendChild(s)}
     var m=document.createElement("div");m.className="meta";
     var n=document.createElement("div");n.className="n";n.textContent=it.name||"이름 없음";
     var sb=document.createElement("div");sb.className="s";
-    sb.textContent=[it.sub||it.category,it.color].filter(Boolean).join(" · ")+(it.worn?" · "+it.worn+"회 착용":"")+(it.buy?" · "+it.buy.slice(0,7).replace("-",".")+" 구매":"")+(it.qty>1?" · "+it.qty+"벌":"");
-    m.appendChild(n);m.appendChild(sb);
-    if(it.price){var p=document.createElement("div");p.className="pr";p.textContent=won(it.price);m.appendChild(p)}
+    sb.textContent=[it.sub,it.color,it.size].filter(Boolean).join(" · ");
+    m.appendChild(n);if(sb.textContent)m.appendChild(sb);
     d.appendChild(m);d.onclick=function(){openDlg(it)};g.appendChild(d);
   });
   $("empty").hidden=!(db&&items.length===0);
