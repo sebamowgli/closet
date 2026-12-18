@@ -297,6 +297,11 @@ input[type=date].f{min-height:44px}
 .mbq .f{min-width:0}
 .mbq .f:first-child{flex:2}
 .mbq .f:last-child{flex:1;max-width:84px}
+.ph{aspect-ratio:1/1}
+.ph img,.ot img,.bs img,.mbi img{object-fit:contain}
+.ph,.ot,.bs{background:var(--chip)}
+.tools{margin:18px 0 6px;text-align:center}
+.tools .sb{display:inline-block;flex:none;padding:10px 16px}
 </style>
 </head>
 <body>
@@ -373,6 +378,7 @@ input[type=date].f{min-height:44px}
 <div class="chips" id="chips"></div>
 <div class="chips s" id="subchips" hidden></div>
 <div class="grid" id="grid"></div>
+<div class="tools" id="tools" hidden><button class="sb" id="norm" data-i="gallery">사진 크기 일괄 맞추기</button><div class="info">배경을 지우고 옷이 칸에 같은 크기로 들어가게 정리해요.</div></div>
 <div class="empty" id="empty" hidden>
   <svg viewBox="0 0 300 46" aria-hidden="true"><path d="M6 10H294" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/><use href="#hg2" x="16" y="5" width="84" height="29"/><use href="#hg2" x="108" y="5" width="84" height="29"/><use href="#hg2" x="200" y="5" width="84" height="29"/></svg><br>
   옷장이 비어 있어요.<br>아래 버튼으로 첫 옷을 등록해 보세요. <span id="eem"></span>
@@ -403,7 +409,7 @@ input[type=date].f{min-height:44px}
     <div><label>브랜드</label><input class="f" id="brand"></div>
     <div><label>메모</label><textarea class="f" id="memo" rows="2"></textarea></div>
     <div class="fr"><span data-i="star">즐겨찾기</span><label class="sw"><input type="checkbox" id="favsw"><i></i></label></div>
-    <div class="btns" id="acts"><button class="btn" id="match" data-i="magnifier">어울리는 코디</button><button class="btn" id="wear" data-i="tee">오늘 입었어요</button><button class="btn d" id="del">삭제</button></div>
+    <div class="btns" id="acts"><button class="btn" id="restore" data-i="gallery" hidden>원래 사진 복원</button><button class="btn" id="match" data-i="magnifier">어울리는 코디</button><button class="btn" id="wear" data-i="tee">오늘 입었어요</button><button class="btn d" id="del">삭제</button></div>
     <div class="info" id="info"></div>
   </div>
 </dialog>
@@ -444,6 +450,7 @@ input[type=date].f{min-height:44px}
   <div class="info" id="mb-i"></div>
   <div class="mbl" id="mb-l"></div>
 </div></dialog>
+<dialog id="nm"><div class="pkh">사진 크기 맞추는 중…</div><div class="sheet"><div class="info" id="nm-t"></div><button class="btn" id="nm-x">중단</button></div></dialog>
 <dialog id="pk"><div class="pkh" id="pkt"></div><div id="pkl"></div></dialog>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -544,6 +551,7 @@ function renderChips(){
 function render(){
   renderChips();
   renderTm();
+  $("tools").hidden=!(db&&items.some(function(i){return i.img&&!i.norm}));
   var q=$("q").value.trim().toLowerCase();
   var list=items.filter(function(it){
     if(filter==="즐겨찾기"&&!it.fav)return false;
@@ -587,7 +595,7 @@ function openDlg(it){
   $("favsw").checked=!!(it&&it.fav);
   setPic(it&&it.img||null);
   $("bgauto").checked=pf.auto;$("bgedit").disabled=!(it&&it.img);
-  $("acts").hidden=!it;
+  $("acts").hidden=!it;$("restore").hidden=!(it&&it.imgBak);
   var inf="";
   if(it&&it.lastWorn)inf="마지막 착용 "+it.lastWorn;
   if(it&&it.price&&it.worn)inf+=(inf?" · ":"")+"1회당 "+won(Math.round(it.price/it.worn));
@@ -635,7 +643,7 @@ $("save").onclick=async function(){
       price:Math.max(0,Number($("price").value)||0),buy:bv,qty:Math.max(1,Math.min(999,parseInt($("qty").value,10)||1)),color:$("color").value.trim(),size:$("size").value.trim(),
       brand:$("brand").value.trim(),memo:$("memo").value.trim(),fav:$("favsw").checked
     };
-    if(imgUrl){data.img=imgUrl;data.imgId=""}
+    if(imgUrl){data.img=imgUrl;data.imgId="";data.norm=!!pf.mask;data.imgBak=""}
     if(cur){await col.doc(cur.id).update(data)}
     else{
       data.created=Date.now();data.worn=0;data.lastWorn="";
@@ -1465,7 +1473,7 @@ async function saveMb(){
     for(var i=0;i<n;i++){
       var e=mb.list[i];
       $("mb-i").textContent="저장 중… ("+(i+1)+"/"+n+")";
-      await col.doc(rid("c")).set({name:e.name.trim()||e.sub||e.cat,category:e.cat,sub:e.sub||"",season:"사계절",price:0,buy:mbv,qty:e.qty||1,color:(e.color||"").trim(),size:"",brand:"",memo:"",fav:false,img:e.url,imgId:"",created:base+i,worn:0,lastWorn:""});
+      await col.doc(rid("c")).set({name:e.name.trim()||e.sub||e.cat,category:e.cat,sub:e.sub||"",season:"사계절",price:0,buy:mbv,qty:e.qty||1,norm:!!e.mask,color:(e.color||"").trim(),size:"",brand:"",memo:"",fav:false,img:e.url,imgId:"",created:base+i,worn:0,lastWorn:""});
     }
     mb.list=[];$("mb").close();toast(n+"벌을 등록했어요");
   }catch(x){$("mb-i").textContent="저장하지 못했어요. 다시 시도해 주세요."}
@@ -1523,6 +1531,38 @@ dateInput($("df"),function(f){df=(f&&okDate(f))?f:"";render()});
 dateInput($("dt"),function(f){dtv=(f&&okDate(f))?f:"";render()});
 $("dclr").onclick=function(){df="";dtv="";$("df").value="";$("dt").value="";render()};
 /* ===== /정렬 ===== */
+
+/* ===== 사진 크기 일괄 맞추기 ===== */
+var nm={stop:false};
+async function normalizeAll(){
+  var todo=items.filter(function(i){return i.img&&!i.norm});
+  if(!todo.length){toast("이미 모든 사진의 크기가 맞춰져 있어요");return}
+  if(!confirm("등록된 사진 "+todo.length+"장의 배경을 지우고 옷 크기를 일정하게 맞출게요.\n원래 사진은 백업으로 남겨 두고, 옷을 열어 '원래 사진 복원'으로 되돌릴 수 있어요.\n계속할까요?"))return;
+  nm.stop=false;$("nm-t").textContent="";$("nm").showModal();
+  var ok=0,skip=0,err=0;
+  for(var k=0;k<todo.length&&!nm.stop;k++){
+    var it=todo[k];
+    $("nm-t").textContent=(k+1)+" / "+todo.length;
+    await new Promise(function(r){setTimeout(r,20)});
+    try{
+      var raw=await urlToCanvas(it.img,640),mask=maskFromAlpha(raw);
+      if(!mask){var r=autoCut(raw);if(r.fail){skip++;continue}mask=r.alpha}
+      var url=renderOut(raw,mask,pf.fill),patch={img:url,norm:true};
+      if(!it.imgBak&&(it.img.length+url.length)<900000)patch.imgBak=it.img;
+      await col.doc(it.id).update(patch);ok++;
+    }catch(e){err++}
+  }
+  $("nm").close();
+  toast(ok+"장 맞춤"+(skip?" · "+skip+"장은 배경이 복잡해 건너뜀":"")+(err?" · "+err+"장 실패":"")+(nm.stop?" (중단)":""));
+}
+$("norm").onclick=normalizeAll;
+$("nm-x").onclick=function(){nm.stop=true};
+$("restore").onclick=async function(){
+  if(!cur||!cur.imgBak)return;
+  try{await col.doc(cur.id).update({img:cur.imgBak,imgBak:"",norm:false});$("dlg").close();toast("원래 사진으로 되돌렸어요")}
+  catch(x){$("info").textContent="되돌리지 못했어요."}
+};
+/* ===== /사진 크기 ===== */
 
 /* ===== 다이어리 테마 · 색상 3가지 (브라운 · 포레스트 · 네이비) ===== */
 var THEMES={diary:{k:{},x:{rad:"14px",drad:"24px",hfont:'Jua,"Noto Sans KR",sans-serif'}}};
